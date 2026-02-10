@@ -1,0 +1,52 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#2b7cff;
+  --danger:#e04b4b;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+.app-header{background:linear-gradient(90deg,var(--accent),#6ab0ff);color:white;padding:18px 20px}
+.app-header h1{margin:0;font-size:20px}
+.container{display:grid;grid-template-columns:1fr 320px;gap:18px;padding:20px;align-items:start}
+.form-section,.list-section,.summary-section{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.form-section h2,.list-section h2,.summary-section h2{margin-top:0}
+.row{display:flex;flex-direction:column;margin-bottom:10px}
+.row label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.row input[type="text"],.row input[type="date"],.row select{padding:8px;border:1px solid #e6e9ef;border-radius:6px}
+.actions{display:flex;gap:10px;align-items:center}
+button{background:var(--accent);color:white;padding:10px 12px;border:none;border-radius:6px;cursor:pointer}
+button:hover{opacity:0.95}
+.button-ghost, button#clearAll{background:transparent;color:var(--danger);border:1px solid #ffdada;padding:10px 12px;border-radius:6px;cursor:pointer}
+.button-default, button{background:var(--accent);color:white;padding:10px 12px;border:none;border-radius:6px;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.button-default:hover, button:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(43,124,255,0.12)}
+.button-ghost:hover{background:rgba(224,75,75,0.04)}
+.list-container{display:flex;flex-direction:column;gap:10px}
+.card{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px;border-radius:8px;border:1px solid #eef3ff}
+.card .meta{display:flex;flex-direction:column}
+.meta .company{font-weight:600}
+.meta .role{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:#f1f8ff;color:var(--accent);margin-right:6px}
+.card .actions{display:flex;align-items:center;gap:8px}
+.small{font-size:13px;color:var(--muted)}
+.summary-list{list-style:none;padding:0;margin:0}
+.summary-list li{padding:8px 0;border-bottom:1px dashed #f0f2f7}
+
+/* Beginner-friendly enhancements */
+.app-header{border-bottom:4px solid rgba(255,255,255,0.06)}
+.form-section{border-left:4px solid rgba(43,124,255,0.06)}
+.row input[type="text"],.row input[type="date"],.row select{transition:box-shadow .12s ease,border-color .12s ease}
+.row input[type="text"]:focus,.row input[type="date"]:focus,.row select:focus{outline:none;border-color:var(--accent);box-shadow:0 6px 12px rgba(43,124,255,0.06)}
+.card{transition:transform .12s ease,background .12s ease}
+.card:hover{background:#fbfdff;transform:translateY(-2px)}
+.meta .company{letter-spacing:0.2px}
+.meta .role{margin-bottom:6px}
+.list-container .card:nth-child(odd){border-color:#f0f6ff}
+.delete-button{background:transparent;color:var(--danger);border:1px solid rgba(224,75,75,0.12);padding:6px 10px;border-radius:6px;cursor:pointer}
+.delete-button:hover{background:rgba(224,75,75,0.04)}
+
+@media(max-width:900px){
+  .container{grid-template-columns:1fr;}
+  .summary-section{order:3}
+}
